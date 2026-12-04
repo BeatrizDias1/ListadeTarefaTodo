@@ -17,4 +17,4 @@ Lista de tarefas feita em React (Vite). As tarefas ficam salvas no Back4App, na 
 
 ## Site publicado
 
-COLE_AQUI_O_LINK_DA_VERCEL
+Site publicado: https://lista-de-tarefa-to-do.vercel.app/

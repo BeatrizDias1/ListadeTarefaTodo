@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 
-// As chaves vêm do arquivo .env (na Vercel, do painel)
 const HEADERS = {
   'X-Parse-Application-Id': import.meta.env.VITE_APP_ID,
   'X-Parse-REST-API-Key': import.meta.env.VITE_REST_KEY,
@@ -8,7 +7,6 @@ const HEADERS = {
 };
 const URL = 'https://parseapi.back4app.com/parse/classes/Tarefa';
 
-// fetch não dá erro sozinho quando o servidor recusa o pedido
 async function lerResposta(resposta) {
   const dados = await resposta.json();
   if (!resposta.ok) {
@@ -32,7 +30,6 @@ function App() {
   const [input, setInput] = useState('');
   const [erro, setErro] = useState('');
 
-  // GET: roda quando a página abre
   useEffect(() => {
     fetch(URL + '?order=createdAt', { headers: HEADERS })
       .then(lerResposta)
@@ -40,7 +37,6 @@ function App() {
       .catch(e => setErro('Não foi possível carregar as tarefas. ' + e.message));
   }, []);
 
-  // POST: salva no Back4App e depois mostra na lista
   function adicionarTarefa() {
     const titulo = input.trim();
     if (!titulo) return;
@@ -52,7 +48,6 @@ function App() {
     })
       .then(lerResposta)
       .then(criada => {
-        // o Back4App devolve o objectId da tarefa criada
         setTarefas(atuais => [...atuais, { objectId: criada.objectId, titulo }]);
         setInput('');
         setErro('');
@@ -60,7 +55,6 @@ function App() {
       .catch(e => setErro('Não foi possível salvar a tarefa. ' + e.message));
   }
 
-  // DELETE: apaga no Back4App e depois tira da lista
   function excluirTarefa(objectId) {
     fetch(URL + '/' + objectId, { method: 'DELETE', headers: HEADERS })
       .then(lerResposta)
